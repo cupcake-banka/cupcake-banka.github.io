@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1A0709">
+<title>Cupcake · вопрос под крышкой</title>
+<meta name="description" content="Вопрос и хадис с ответом под крышкой.">
+<meta property="og:title" content="Вопрос под крышкой"><meta property="og:description" content="Потяни за кольцо, и откроется ответ."><meta property="og:image" content="https://cupcake-banka.github.io/s8.jpg">
+<link rel="preload" as="image" href="k-disk.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Prata&display=swap">
+<style>
+:root{--a:#D42B3E;--z:#7D0C1F;--ink:#120807;--g:#E3BC72;--c:#FFF3E0;--r:min(39vw,24svh,215px);--cy:57svh;--go:1.5s cubic-bezier(.72,0,.16,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;color:var(--c);font:19px/1.5 "PT Sans",-apple-system,Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+h1,.logo,#beat,#say{font-family:Prata,Georgia,serif;font-weight:400;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+/* снаружи баночки */
+#out{position:fixed;inset:0;background:radial-gradient(circle at 50% var(--cy),var(--a),var(--z) 46%,#1A0709 92%);transition:opacity .5s .9s}
+/* внутри баночки */
+#in{position:fixed;inset:0;clip-path:circle(calc(var(--r)*.842) at 50% var(--cy));transition:clip-path var(--go);background:#000;visibility:hidden}
+.show #in{visibility:visible}
+#in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:translateY(20svh) scale(.76);transition:transform 1.7s cubic-bezier(.6,0,.1,1)}
+#in::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,5,5,.5),transparent 16%,transparent 34%,rgba(10,5,5,.72) 66%,rgba(10,5,5,.94));opacity:0;transition:opacity 1s .8s}
+.in #in{clip-path:circle(150vmax at 50% var(--cy))}
+.in #in::after{opacity:1}
+.in #in img{transform:scale(1.02)}
+#in b{position:absolute;inset:0;background:linear-gradient(rgba(10,5,5,0) 12%,rgba(10,5,5,.66) 38%,rgba(10,5,5,.92) 62%);opacity:0;transition:opacity .8s}
+.fin #in b{opacity:1}
+.live #in img{animation:drift 26s ease-in-out infinite alternate;transition:none}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.16) translateY(-1.5%)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* крышка */
+#lid{position:fixed;left:50%;top:var(--cy);width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);padding:0;border-radius:50%;perspective:calc(var(--r)*5);touch-action:none;filter:drop-shadow(0 26px 34px rgba(0,0,0,.5))}
+#lid img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-select:none;user-select:none}
+#rim{transition:transform var(--go),opacity .5s .75s}
+#top{position:absolute;inset:0;transform-style:preserve-3d}
+#ring{transform-origin:50% 45%;transform:rotateX(calc(var(--p,0)*-1deg));animation:nod 3.2s 1.6s infinite}
+.held #ring,.pull #ring{animation:none}
+@keyframes nod{0%,62%,100%{transform:none}72%{transform:rotateX(-34deg)}80%{transform:rotateX(-6deg)}88%{transform:rotateX(-22deg)}}
+.pull #ring{transform:rotateX(-118deg);transition:transform .38s cubic-bezier(.5,0,.3,1.5)}
+.pull #top{animation:tug .4s linear}
+@keyframes tug{20%{transform:translate(-3px,2px) rotate(-.7deg)}45%{transform:translate(4px,-2px) rotate(.8deg)}70%{transform:translate(-3px,-2px)}}
+.off #top{transform:translate3d(18%,-150%,520px) rotateX(-68deg) rotateZ(26deg);opacity:0;transition:transform .85s cubic-bezier(.4,0,.75,.6),opacity .2s .62s}
+.in #rim{opacity:0}
+.in #lid{pointer-events:none;filter:none}
+/* первый экран */
+.logo{position:absolute;z-index:3;left:0;right:0;top:max(20px,env(safe-area-inset-top));margin:auto;width:max-content;color:var(--g);font-size:21px;text-decoration:none;padding:8px 14px}
+#s1{position:fixed;inset:0;pointer-events:none;text-align:center;padding:0 24px;transition:opacity .35s,transform .5s}
+#s1 h1{position:absolute;left:24px;right:24px;bottom:calc(100svh - var(--cy) + var(--r) + 3.4svh);font-size:clamp(28px,min(8.4vw,4.7svh),46px);line-height:1.17;max-width:15em;margin:auto}
+#s1 p{position:absolute;left:24px;right:24px;top:calc(var(--cy) + var(--r) + 3.4svh);font-size:18px}
+.pull #s1{opacity:0;transform:translateY(-14px)}
+/* рассказ и ответ */
+#s2{position:relative;z-index:2;max-width:560px;min-height:100vh;min-height:100svh;margin:0 auto;padding:0 24px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;outline:0}
+#bars{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(100% - 24px,540px);display:flex;gap:5px}
+#bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,243,224,.32)} #bars i.on{background:var(--c)}
+#beat{font-size:clamp(25px,7vw,34px);line-height:1.34;margin-bottom:26px;min-height:5.4em;display:flex;align-items:flex-end}
+#next{align-self:stretch}
+#fin{padding-top:38svh}
+#ask2{color:var(--g);font-weight:700}
+#lead{margin-top:8px}
+#say{font-size:clamp(28px,8vw,42px);line-height:1.26;margin-top:14px}
+#say span{display:inline-block;animation:word .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes word{from{opacity:0;filter:blur(9px);transform:translateY(16px)}}
+#src{color:var(--g);margin-top:16px}
+#do{margin:26px 0 20px;padding:18px 0;border-top:1px solid rgba(227,188,114,.5);border-bottom:1px solid rgba(227,188,114,.5)}
+#do b{display:block;color:var(--g)}
+.late{animation:late .9s both}
+@keyframes late{from{opacity:0;transform:translateY(18px)}}
+.in-up{animation:late .55s both}
+.btn{display:block;width:100%;font:700 18px/1.2 "PT Sans",sans-serif;border-radius:12px;padding:18px;background:var(--g);color:#24100C;text-align:center}
+.btn.two{background:rgba(255,243,224,.14);color:var(--c);margin-top:10px}
+.btn:active{transform:scale(.985)}
+.small{font-size:15px;color:#E0CDBA;margin-top:16px;text-align:center} .small a{color:inherit;display:inline-block;padding:8px}
+:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+@media(max-height:700px){#s1 p{font-size:17px} #s1 h1{font-size:clamp(23px,min(7.3vw,4.1svh),40px)} .logo{top:8px;font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="out"></div>
+<div id="in" aria-hidden="true"><img id="pic" alt=""><b></b></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<a class="logo" href="/">Cupcake</a>
+<section id="s1"><h1 id="ask"></h1><p>Ответ внутри. Потяни за кольцо</p></section>
+<button id="lid" type="button" aria-label="Потянуть за кольцо и открыть ответ"><img id="rim" src="k-obod.webp" alt="" draggable="false"><span id="top"><img src="k-disk.webp" alt="" draggable="false"><img id="ring" src="k-kolco.webp" alt="" draggable="false"></span></button>
+<main id="s2" tabindex="-1" hidden><div id="bars" aria-hidden="true"></div>
+<div id="tell"><p id="beat" aria-live="polite"></p><button class="btn" id="next" type="button">Дальше</button></div>
+<div id="fin" hidden><p id="ask2"></p><p id="lead"></p><p id="say"></p><p id="src" class="late"></p>
+<div id="do" class="late"><b>Сделай сегодня</b><span id="deed"></span></div>
+<div class="late" id="acts"><button class="btn" type="button" id="share">Поделиться пользой</button><button class="btn two" type="button" id="more">Открыть ещё один вопрос</button>
+<p class="small">Передан смысл хадиса на русском. Заметили неточность? <a href="https://ig.me/m/cupcake.banka" target="_blank" rel="noopener">Напишите нам</a></p></div></div></main>
+<script>
+// Хадисы: [вопрос, [рассказ по частям, последняя часть стоит прямо перед словами], слова, источник, что сделать].
+// Картинка к хадису номер N лежит в файле sN.jpg. Перед добавлением нового сверьте текст и номер с источником.
+const H=[["За что Аллах простил человека у колодца?", ["Человек изнывал от жажды. Спустился в колодец и напился.", "Выбрался и увидел собаку, которая от жажды ела мокрую землю.", "Он спустился снова, набрал воды в башмак, поднял его в зубах и напоил её.", "Аллах принял это и простил ему грехи.", "Людей это удивило: «Разве и за животных есть награда?» Пророк ﷺ ответил:"], "Награда есть за всё живое", "аль-Бухари, 2363", "Налей сегодня воды кому-нибудь: человеку, кошке, птице"],
+["Кто больше всех заслуживает твоего хорошего отношения?", ["Человек спросил об этом Пророка ﷺ. И после каждого ответа повторял: «А кто потом?»", "Он услышал четыре ответа:"], "Твоя мать… Твоя мать… Твоя мать… Твой отец", "аль-Бухари, 5971", "Позвони маме прямо сейчас. Если её уже нет, сделай за неё дуа"],
+["Кто жалеет тебя сильнее, чем мать?", ["Среди пленных была женщина. Каждого ребёнка, которого находила, она прижимала к себе и кормила.", "Пророк ﷺ спросил: «Как думаете, бросит она своего ребёнка в огонь?»", "Ему ответили: «Нет, если только сможет этого не сделать». Тогда он сказал:"], "Аллах милосерднее к Своим рабам, чем эта женщина к своему ребёнку", "аль-Бухари, 5999", "Попроси прощения у Аллаха за то, что давно носишь в себе"],
+["Кто по-настоящему сильный?", ["Пророк ﷺ сказал:"], "Силён не тот, кто побеждает других, а тот, кто владеет собой в гневе", "аль-Бухари, 6114", "Промолчи сегодня один раз там, где обычно вспыхиваешь"],
+["За что можно получить прощение прямо на улице?", ["Человек шёл по дороге, увидел колючую ветку и убрал её с пути.", "Пророк ﷺ сказал:"], "Аллах отблагодарил его за это и простил ему", "аль-Бухари, 652", "Убери одну вещь, которая мешает людям. Можно начать с пустой банки"],
+["Как получать садаку от того, что сделано один раз?", ["Пророк ﷺ сказал:"], "Если мусульманин посадит дерево или посеет что-то, и от этого поест птица, человек или животное, это будет ему садакой", "аль-Бухари, 2320", "Посади хоть одно растение, пусть даже на подоконнике"],
+["Какие два богатства люди теряют и не замечают?", ["Пророк ﷺ сказал:"], "Есть две милости, которыми многие люди обделяют себя: здоровье и свободное время", "аль-Бухари, 6412", "Отложи телефон на 10 минут и сделай то, что давно откладываешь"],
+["Кто на самом деле богат?", ["Пророк ﷺ сказал:"], "Богатство не в обилии имущества. Настоящее богатство это богатство души", "аль-Бухари, 6446", "Назови три вещи, которые у тебя уже есть, и скажи «альхамдулиллях»"],
+["Какое дело Аллах любит больше всего?", ["Не самое большое и не самое громкое.", "Пророк ﷺ сказал:"], "Самое любимое дело для Аллаха то, которое делают постоянно, даже если оно мало", "аль-Бухари, 6464", "Выбери одно маленькое доброе дело и повтори его завтра"],
+["Какую садаку можно дать без единого сома?", ["Пророк ﷺ сказал:"], "Твоя улыбка в лицо твоему брату это садака", "ат-Тирмизи, 1956", "Улыбнись тому, кто сейчас рядом"],
+["Как правильно пить, чтобы было полезнее?", ["Анас рассказывал, что Посланник Аллаха ﷺ, когда пил, делал три вдоха вне сосуда и говорил:"], "Так лучше утоляет жажду, полезнее и приятнее", "Муслим, 2028", "Допей этот лимонад не залпом, а в три приёма"],
+["На что Аллах смотрит, когда смотрит на тебя?", ["Пророк ﷺ сказал:"], "Аллах не смотрит на ваш облик и ваше имущество. Он смотрит на ваши сердца и ваши дела", "Муслим, 2564", "Сделай сегодня одно доброе дело так, чтобы никто не узнал"],
+["Чем можно защититься от Огня, если у тебя ничего нет?", ["Пророк ﷺ сказал:"], "Защищайтесь от Огня хотя бы половинкой финика. А кто не найдёт и этого, то добрым словом", "аль-Бухари, 6540", "Скажи кому-нибудь доброе слово, которое давно собираешься сказать"],
+["Чего ты желаешь себе? А другим?", ["Пророк ﷺ сказал:"], "Не уверует никто из вас, пока не станет желать своему брату того же, чего желает себе", "аль-Бухари, 13", "Сделай дуа за друга, не говоря ему об этом"],
+["Что делать, когда хочется ответить резко?", ["Пророк ﷺ сказал:"], "Кто верует в Аллаха и в Последний день, пусть говорит благое или молчит", "аль-Бухари, 6018", "Перед следующим сообщением подумай: оно благое?"]];
+const K={malina:["#C9283B","#6E0B1B"],mango:["#D88A12","#7A3E02"],oblepiha:["#D9590F","#74230A"]};
+const $=i=>document.getElementById(i),D=document.documentElement,q=location.search.slice(1).split("&")[0],taste=K[q]?q:"malina",calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+D.style.setProperty("--a",K[taste][0]);D.style.setProperty("--z",K[taste][1]);
+const lid=$("lid"),B=document.body,first=new URLSearchParams(location.search).get("h"),wait=t=>new Promise(r=>setTimeout(r,calm?0:t));let n,k=0,busy=false,nx;
+// короткие слова не оставляем в конце строки
+const tie=t=>t.replace(/(^|[ «])([а-яё]{1,2}) /gi,"$1$2\u00a0").replace(/(^|[ «])([а-яё]{1,2}) /gi,"$1$2\u00a0");
+const seen=()=>{try{return JSON.parse(localStorage.cuph||"[]")}catch(e){return[]}};
+function pick(){const s=seen(),all=H.map((_,i)=>i).filter(i=>i!==n);let f=all.filter(i=>!s.includes(i));if(!f.length)f=all;return f[Math.random()*f.length|0]}
+function show(i){n=i;B.className="";$("s2").hidden=true;$("ask").textContent=$("ask2").textContent=H[i][0];$("pic").src="s"+(i+1)+".jpg";$("share").textContent="Поделиться пользой";D.style.setProperty("--p",0);$("rim").style.transform="";mode="out";scrollTo(0,0);nx=null}
+// звук открытия: короткий щелчок и шипение, только после нажатия
+let ac;function hiss(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();const t=ac.currentTime,l=ac.sampleRate*1.1|0,b=ac.createBuffer(1,l,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<l;i++){const x=i/l;d[i]=(Math.random()*2-1)*(x<.012?1:.34*Math.pow(1-x,3.2))}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type="bandpass";f.Q.value=.6;f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(7200,t+.5);g.gain.value=.3;s.connect(f).connect(g).connect(ac.destination);s.start(t+.16)}catch(e){}}
+async function open(){if(busy)return;busy=true;hiss();navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate([15,60,25]);
+ try{await Promise.race([$("pic").decode(),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ B.classList.add("pull");await wait(230);spray();await wait(170);B.classList.add("show","off");await wait(520);
+ const r=lid.offsetWidth/2*.842;$("rim").style.transform="scale("+Math.max(innerWidth,innerHeight)*1.5/r+")";B.classList.add("in");mode="in";await wait(1250);
+ const s=seen().filter(i=>i!==n);try{localStorage.cuph=JSON.stringify(s.length>=H.length-1?[n]:[...s,n])}catch(e){}
+ $("bars").innerHTML=H[n][1].map(()=>"<i></i>").join("");$("bars").hidden=H[n][1].length<2;k=0;$("s2").hidden=false;scrollTo(0,0);beat();$("s2").focus({preventScroll:true});B.classList.add("live");busy=false;
+ nx=pick();new Image().src="s"+(nx+1)+".jpg"}
+function beat(){const b=H[n][1],last=k>=b.length-1;[...$("bars").children].forEach((e,i)=>e.classList.toggle("on",i<=k));$("tell").hidden=last;$("fin").hidden=!last;B.classList.toggle("fin",last);
+ if(!last){$("beat").textContent=b[k];$("beat").classList.remove("in-up");void $("beat").offsetWidth;$("beat").classList.add("in-up");return}
+ $("lead").textContent=b[k];const w=tie("«"+H[n][2]+"»").split(" ");$("say").textContent="";w.forEach((t,i)=>{const e=document.createElement("span");e.textContent=t;e.style.animationDelay=.35+i*.11+"s";$("say").append(e," ")});
+ const t=.6+w.length*.11;$("src").textContent=H[n][3];$("deed").textContent=H[n][4];$("src").style.animationDelay=t+"s";$("do").style.animationDelay=t+.35+"s";$("acts").style.animationDelay=t+.6+"s"}
+$("next").onclick=()=>{k++;beat();if($("tell").hidden)$("s2").focus({preventScroll:true})};
+$("in").onclick=$("s2").onclick=e=>{if(!$("s2").hidden&&!$("tell").hidden&&!e.target.closest("button,a"))$("next").click()};
+$("more").onclick=()=>{show(nx??pick());lid.focus({preventScroll:true})};
+// кольцо можно тянуть пальцем или просто нажать
+let y0=null;lid.onpointerdown=e=>{y0=e.clientY;B.classList.add("held");try{lid.setPointerCapture(e.pointerId)}catch(_){}};
+lid.onpointermove=e=>{if(y0!==null)D.style.setProperty("--p",Math.min(80,Math.abs(e.clientY-y0)*.8))};
+lid.onpointerup=lid.onpointercancel=e=>{const far=y0!==null&&Math.abs(e.clientY-y0)>30;y0=null;B.classList.remove("held");if(far)open();else D.style.setProperty("--p",0)};lid.onclick=open;
+// картинка для сторис
+function wrap(x,t,w){const o=[];let l="";for(const p of t.split(" ")){const c=l?l+" "+p:p;if(x.measureText(c).width>w&&l){o.push(l);l=p}else l=c}o.push(l);return o}
+async function card(){const c=document.createElement("canvas"),x=c.getContext("2d"),W=c.width=1080,Hh=c.height=1920,im=$("pic");const s=Math.max(W/im.naturalWidth,Hh/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;x.drawImage(im,(W-w)/2,(Hh-h)*.25,w,h);
+ const g=x.createLinearGradient(0,0,0,Hh);[[0,.45],[.16,0],[.34,0],[.64,.76],[1,.95]].forEach(([p,a])=>g.addColorStop(p,"rgba(10,5,5,"+a+")"));x.fillStyle=g;x.fillRect(0,0,W,Hh);x.textBaseline="alphabetic";
+ let z=78,L;for(;;z-=4){x.font=z+"px Prata,Georgia,serif";L=wrap(x,tie("«"+H[n][2]+"»"),W-180);if(L.length*z*1.28<560||z<44)break}
+ x.font="700 40px 'PT Sans',sans-serif";const Q=wrap(x,tie(H[n][0]),W-180);let y=1590-L.length*z*1.28-Q.length*54;x.fillStyle="#E3BC72";Q.forEach(t=>{x.fillText(t,90,y);y+=54});y+=z*.72;x.font=z+"px Prata,Georgia,serif";x.fillStyle="#FFF3E0";L.forEach(t=>{x.fillText(t,90,y);y+=z*1.28});x.font="38px 'PT Sans',sans-serif";x.fillStyle="#E3BC72";x.fillText(H[n][3],90,y+18);
+ x.textAlign="center";x.font="46px Prata,Georgia,serif";x.fillText("Cupcake",W/2,150);return new Promise(r=>c.toBlob(r,"image/jpeg",.9))}
+$("share").onclick=async()=>{const u=location.origin+location.pathname+"?"+taste+"&h="+(n+1),t=H[n][0]+"\n\n«"+H[n][2]+"» ("+H[n][3]+")\n\n"+u,b=$("share");
+ try{const f=new File([await card()],"cupcake.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:t});else if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);b.textContent="Скопировано, вставь в чат"}}catch(e){if(e.name!=="AbortError")b.textContent="Не вышло, сделай скриншот"}};
+// пузырьки снаружи, брызги при открытии, пылинки света внутри
+const cv=$("fx"),x=cv.getContext("2d");let mode="out",W,Z,P=[],S=[];const R=Math.random;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;Z=innerHeight;cv.width=W*d;cv.height=Z*d;x.setTransform(d,0,0,d,0,0)}size();addEventListener("resize",size);
+const mk=()=>({x:R(),y:R(),z:.3+R()*.7,s:R()*6.28,v:.4+R()});for(let i=0;i<46;i++)P.push(mk());
+function spray(){if(calm)return;const c=lid.getBoundingClientRect(),X=c.left+c.width/2,Y=c.top+c.height*.42;for(let i=0;i<90;i++){const a=-Math.PI/2+(R()-.5)*2.5,v=5+R()*17;S.push({x:X+(R()-.5)*60,y:Y,a:Math.cos(a)*v,b:Math.sin(a)*v,r:1+R()*3.6,l:1})}}
+function draw(t){x.clearRect(0,0,W,Z);for(const p of P){if(mode==="out"){p.y-=.0016*p.z*p.v;if(p.y<-.05){p.y=1.05;p.x=R()}const a=p.x*W+Math.sin(t/900+p.s)*8,b=p.y*Z,r=2+p.z*7*p.v;x.beginPath();x.arc(a,b,r,0,6.3);x.fillStyle="rgba(255,225,205,"+.07*p.z+")";x.fill();x.strokeStyle="rgba(255,238,220,"+.3*p.z+")";x.lineWidth=1;x.stroke();x.beginPath();x.arc(a-r*.35,b-r*.35,r*.2,0,6.3);x.fillStyle="rgba(255,255,255,"+.6*p.z+")";x.fill()}
+ else{p.y-=.00035*p.v;p.x+=Math.sin(t/3000+p.s)*.0002;if(p.y<-.03){p.y=1.03;p.x=R()}const f=.5+.5*Math.sin(t/900*p.v+p.s);x.beginPath();x.arc(p.x*W,p.y*Z,.7+p.z*1.5,0,6.3);x.fillStyle="rgba(255,214,150,"+.55*f*p.z+")";x.fill()}}
+ S=S.filter(p=>p.l>0);for(const p of S){p.x+=p.a;p.y+=p.b;p.b+=.62;p.a*=.985;p.l-=.02;x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fillStyle="rgba(255,240,222,"+Math.max(0,p.l)*.85+")";x.fill()}
+ if(!calm&&!document.hidden)requestAnimationFrame(draw)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!calm)requestAnimationFrame(draw)});requestAnimationFrame(draw);
+show(H[first-1]?first-1:pick());
+</script></body></html>
